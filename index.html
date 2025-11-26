@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMBP 3.4 Fuel Energy Power Plants Exams</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #f1c40f;
+            --light: #ecf0f1;
+            --success: #27ae60;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border-radius: 8px;
+        }
+        /* Header */
+        header {
+            border-bottom: 3px solid var(--primary);
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        h1 { margin: 0; color: var(--primary); font-size: 24px; }
+        .exam-info { margin-top: 15px; display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .input-group { display: flex; flex-direction: column; }
+        .input-group label { font-weight: bold; font-size: 14px; margin-bottom: 5px; }
+        .input-group input { padding: 8px; border: 1px solid #ccc; border-radius: 4px; }
+
+        /* Sections */
+        .section-header {
+            background: var(--primary);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 4px;
+            margin: 30px 0 20px 0;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        /* Questions */
+        .question-block {
+            margin-bottom: 25px;
+            padding: 20px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            background: #fff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .question-text { font-weight: 600; margin-bottom: 15px; display: flex; gap: 10px; font-size: 16px; }
+        .q-num { color: var(--secondary); min-width: 25px; }
+        
+        /* Options */
+        .options { margin-left: 35px; display: flex; flex-direction: column; gap: 10px; }
+        .option-label { cursor: pointer; display: flex; align-items: center; gap: 10px; font-size: 14px; padding: 5px; border-radius: 4px; transition: background 0.2s;}
+        .option-label:hover { background: #f0f8ff; }
+        
+        /* Hint */
+        .hint-toggle {
+            margin-top: 15px;
+            margin-left: 35px;
+            color: var(--secondary);
+            font-size: 12px;
+            cursor: pointer;
+            text-decoration: underline;
+            border: none;
+            background: none;
+            padding: 0;
+        }
+        .hint-content {
+            display: none;
+            margin-left: 35px;
+            margin-top: 5px;
+            background: #e8f6f3;
+            padding: 10px;
+            border-left: 3px solid var(--secondary);
+            font-size: 13px;
+            color: #555;
+            border-radius: 0 4px 4px 0;
+        }
+
+        /* Visualizations */
+        .viz-container {
+            margin: 10px 0 20px 35px;
+            padding: 15px;
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 6px;
+        }
+        .viz-title {
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+            color: #7f8c8d;
+            margin-bottom: 10px;
+            border-bottom: 2px solid #ddd;
+            display: inline-block;
+        }
+        
+        /* Tables */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+        .data-table th, .data-table td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        .data-table th {
+            background-color: var(--primary);
+            color: white;
+        }
+        .data-table tr:nth-child(even) { background-color: #f2f2f2; }
+
+        /* Simple Bar Charts */
+        .bar-chart {
+            display: flex;
+            align-items: flex-end;
+            height: 150px;
+            gap: 15px;
+            padding-bottom: 5px;
+            border-bottom: 1px solid #333;
+        }
+        .bar-group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex: 1;
+        }
+        .bar {
+            width: 40px;
+            background-color: var(--secondary);
+            border-radius: 4px 4px 0 0;
+            transition: height 0.5s;
+            position: relative;
+        }
+        .bar:hover { opacity: 0.8; }
+        .bar-value {
+            font-size: 11px;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        .bar-label {
+            margin-top: 5px;
+            font-size: 11px;
+            text-align: center;
+        }
+
+        /* Pie Chart Simulation */
+        .pie-chart-box {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        .pie-circle {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: conic-gradient(
+                var(--secondary) 0% 64%, 
+                #333 64% 84%, 
+                var(--accent) 84% 100%
+            );
+            border: 2px solid white;
+            box-shadow: 0 0 5px rgba(0,0,0,0.2);
+        }
+        .pie-legend div {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            margin-bottom: 4px;
+        }
+        .color-box { width: 12px; height: 12px; border-radius: 2px; }
+
+        /* Open Ended */
+        textarea {
+            width: 100%;
+            margin-top: 10px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            min-height: 80px;
+            font-family: inherit;
+        }
+
+        /* Buttons */
+        .action-bar {
+            margin-top: 40px;
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+        button.btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 16px;
+            transition: 0.2s;
+        }
+        .btn-grade { background-color: var(--secondary); color: white; }
+        .btn-download { background-color: var(--success); color: white; display: none; }
+        .btn-grade:hover { opacity: 0.9; }
+
+        /* Score Display */
+        #score-display {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 20px;
+            font-weight: bold;
+            color: var(--primary);
+            display: none;
+            padding: 15px;
+            background: #fcf8e3;
+            border: 1px solid #faebcc;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>SMBP 3.4 Fuel Energy Power Plants Exams</h1>
+        <div style="margin-top: 5px; color: #666;">Teacher: MD Showket Hasan</div>
+        <div class="exam-info">
+            <div class="input-group">
+                <label>Student Name:</label>
+                <input type="text" id="studentName" placeholder="Enter your name">
+            </div>
+            <div class="input-group">
+                <label>Student Number:</label>
+                <input type="text" id="studentNumber" placeholder="Enter your ID">
+            </div>
+        </div>
+    </header>
+
+    <!-- SECTION 1 -->
+    <div class="section-header">Section 1: 25 Multiple Choice Questions (50 Points)</div>
+    <div id="mcq-container">
+        <!-- JS will populate questions here -->
+    </div>
+
+    <!-- SECTION 2 -->
+    <div class="section-header">Section 2: 10 Open-Ended Analysis Questions (50 Points)</div>
+    <div style="margin-bottom: 20px; font-size: 14px; color: #666;">
+        <em>Instructions: Provide specific, data-backed answers (1-2 sentences or exact numbers) based on the charts and tables provided in Section 1.</em>
+    </div>
+    <div id="open-ended-container">
+        <!-- JS will populate questions here -->
+    </div>
+
+    <div id="score-display"></div>
+
+    <div class="action-bar">
+        <button class="btn btn-grade" onclick="gradeExam()">Submit & Auto Grade</button>
+        <button class="btn btn-download" id="downloadBtn" onclick="downloadReport()">Download Grading Report (.docx)</button>
+    </div>
+</div>
+
+<script>
+    // --- DATA: MCQs ---
+    const mcqs = [
+        // THEORY (1-12) - No Visuals Needed
+        {
+            q: "Which power plant is the only one in Thailand that uses domestic Lignite as its primary fuel source?",
+            options: ["BLCP Power Plant", "Mae Moh Power Plant", "GHECO-One", "Wang Noi Power Plant"],
+            answer: 1,
+            hint: "Guided Learning: Look for the plant located in Lampang province, known for its adjacent mine."
+        },
+        {
+            q: "What is the primary fuel used by the Wang Noi Power Plant in Ayutthaya?",
+            options: ["Lignite", "Biomass", "Natural Gas", "Imported Bituminous Coal"],
+            answer: 2,
+            hint: "Guided Learning: This fuel accounts for ~64% of Thailand's energy mix and is piped from the Gulf."
+        },
+        {
+            q: "Which renewable energy plant is located at Phrom Thep Cape?",
+            options: ["Geothermal Plant", "Wind Power Plant", "Floating Solar Farm", "Biomass Station"],
+            answer: 1,
+            hint: "Guided Learning: This location is a famous sunset viewpoint in Phuket, utilizing coastal breezes."
+        },
+        {
+            q: "The Fang Geothermal Plant utilizes heat from:",
+            options: ["Volcanic magma", "The earth's interior", "Solar radiation", "Biomass fermentation"],
+            answer: 1,
+            hint: "Guided Learning: The PDF explicitly mentions this source regarding the plant in Chiang Mai."
+        },
+        {
+            q: "Which dam hosts the pilot 'Hydro-Floating Solar Hybrid' project with 45 MW capacity?",
+            options: ["Bhumibol Dam", "Sirindhorn Dam", "Srinagarind Dam", "Ubol Ratana Dam"],
+            answer: 1,
+            hint: "Guided Learning: This project is in Ubon Ratchathani and was the first of its kind in the master plan."
+        },
+        {
+            q: "What is a major advantage of 'Base-Load' power plants like Mae Moh?",
+            options: ["Zero emissions", "Low installation cost", "Generates continuously regardless of weather", "Portable infrastructure"],
+            answer: 2,
+            hint: "Guided Learning: Unlike solar or wind, these plants do not depend on the time of day."
+        },
+        {
+            q: "The BLCP Power Plant in Rayong uses which type of coal?",
+            options: ["Domestic Lignite", "Imported Bituminous", "Peat", "Anthracite"],
+            answer: 1,
+            hint: "Guided Learning: It is a high-quality coal imported for industrial use in Map Ta Phut."
+        },
+        {
+            q: "Biomass energy in Thailand is primarily derived from:",
+            options: ["Imported wood pellets", "Agricultural waste", "Fossil fuel residue", "Algae"],
+            answer: 1,
+            hint: "Guided Learning: Thailand produces a lot of this from rice and sugar farming."
+        },
+        {
+            q: "Which province is known as the 'Windy City' of Thai energy, hosting Korat and Huay Bong farms?",
+            options: ["Chiang Mai", "Nakhon Ratchasima", "Phuket", "Rayong"],
+            answer: 1,
+            hint: "Guided Learning: Look for the province with the highest concentration of wind farms in the North East."
+        },
+        {
+            q: "The 'Smart Combination' in hybrid systems refers to integrating:",
+            options: ["Coal and Gas", "Hydro and Solar", "Wind and Biomass", "Geothermal and Diesel"],
+            answer: 1,
+            hint: "Guided Learning: One works during the day, the other acts as a battery/backup at night."
+        },
+        {
+            q: "What is the planned total capacity for the Floating Solar Master Plan by 2037?",
+            options: ["1,000 MW", "2,725 MW", "5,500 MW", "45 MW"],
+            answer: 1,
+            hint: "Guided Learning: It involves 16 projects across 9 dams."
+        },
+        {
+            q: "Tha Tum Power Station is unique because it co-fires coal with:",
+            options: ["Natural Gas", "Biomass", "Hydrogen", "Diesel"],
+            answer: 1,
+            hint: "Guided Learning: Located in Prachinburi, it uses wood and solid agricultural matter."
+        },
+        {
+            q: "Which Lignite mine is planned to close by 2051?",
+            options: ["Fang Mine", "Mae Moh Mine", "Krabi Mine", "Kanchanaburi Mine"],
+            answer: 1,
+            hint: "Guided Learning: It feeds the largest power plant in Northern Thailand."
+        },
+        
+        // ANALYTICAL (14-25) - WITH VISUALS
+        {
+            q: "Using Table A: If Huay Bong 2 and Huay Bong 3 are combined, what is their total capacity?",
+            visual: `
+                <div class="viz-title">Table A: Select Wind Power Capacities</div>
+                <table class="data-table">
+                    <tr><th>Project Name</th><th>Capacity (MW)</th><th>Province</th></tr>
+                    <tr><td>Korat Wind Farm</td><td>207.0</td><td>Nakhon Ratchasima</td></tr>
+                    <tr><td>Huay Bong 2</td><td>103.5</td><td>Nakhon Ratchasima</td></tr>
+                    <tr><td>Huay Bong 3</td><td>103.5</td><td>Nakhon Ratchasima</td></tr>
+                    <tr><td>Chaiyaphum Farm</td><td>80.0</td><td>Chaiyaphum</td></tr>
+                </table>
+            `,
+            options: ["103.5 MW", "200 MW", "207 MW", "310.5 MW"],
+            answer: 2,
+            hint: "Guided Learning: Simple addition of the twin projects (103.5 + 103.5)."
+        },
+        {
+            q: "Refer to Chart B: Compare the output of Korat Wind Farm versus Chaiyaphum. What is the difference?",
+            visual: `
+                <div class="viz-title">Chart B: Wind Farm Capacity Comparison</div>
+                <div class="bar-chart">
+                    <div class="bar-group"><div class="bar" style="height: 100%; background:#3498db;"></div><div class="bar-value">207</div><div class="bar-label">Korat</div></div>
+                    <div class="bar-group"><div class="bar" style="height: 38%; background:#e74c3c;"></div><div class="bar-value">80</div><div class="bar-label">Chaiyaphum</div></div>
+                    <div class="bar-group"><div class="bar" style="height: 29%; background:#95a5a6;"></div><div class="bar-value">60</div><div class="bar-label">Phetchabun</div></div>
+                </div>
+            `,
+            options: ["Chaiyaphum is larger by 127 MW", "Korat is larger by 127 MW", "Korat is larger by 120 MW", "They are equal"],
+            answer: 1,
+            hint: "Guided Learning: Subtract the smaller bar value from the larger bar value."
+        },
+        {
+            q: "Based on Table C: If Sirindhorn Dam provides 45 MW, approximately what percentage of the Total Master Plan does it represent?",
+            visual: `
+                <div class="viz-title">Table C: Floating Solar Master Plan Overview</div>
+                <table class="data-table">
+                    <tr><th>Item</th><th>Detail</th></tr>
+                    <tr><td>Total Planned Capacity (2037)</td><td>2,725 MW</td></tr>
+                    <tr><td>Total Number of Projects</td><td>16 Projects</td></tr>
+                    <tr><td>Pilot Project (Sirindhorn)</td><td>45 MW</td></tr>
+                    <tr><td>Upcoming Project (Ubol Ratana)</td><td>24 MW</td></tr>
+                </table>
+            `,
+            options: ["1.65%", "10%", "4.5%", "0.5%"],
+            answer: 0,
+            hint: "Guided Learning: Calculation: (45 / 2725) * 100."
+        },
+        {
+            q: "Refer to Table D: What is the average capacity per unit for Units 8-13 at Mae Moh?",
+            visual: `
+                <div class="viz-title">Table D: Mae Moh Power Plant Unit Data</div>
+                <table class="data-table">
+                    <tr><th>Unit Group</th><th>Total MW</th><th>Number of Units</th></tr>
+                    <tr><td>Units 8-13</td><td>1,620 MW</td><td>6 Units</td></tr>
+                    <tr><td>Unit 14</td><td>600 MW</td><td>1 Unit</td></tr>
+                    <tr><td><strong>Total</strong></td><td><strong>2,220 MW</strong></td><td><strong>7 Units</strong></td></tr>
+                </table>
+            `,
+            options: ["200 MW", "270 MW", "300 MW", "600 MW"],
+            answer: 1,
+            hint: "Guided Learning: Divide the total MW (1620) by the number of units (6)."
+        },
+        {
+            q: "Using Chart E: If Natural Gas accounts for 64% and Coal for 20%, what percentage remains for Renewables and others?",
+            visual: `
+                <div class="viz-title">Chart E: Thailand Energy Fuel Mix</div>
+                <div class="pie-chart-box">
+                    <div class="pie-circle"></div>
+                    <div class="pie-legend">
+                        <div><div class="color-box" style="background:var(--secondary)"></div> Natural Gas (64%)</div>
+                        <div><div class="color-box" style="background:#333"></div> Coal & Lignite (20%)</div>
+                        <div><div class="color-box" style="background:var(--accent)"></div> Renewables/Other (?)</div>
+                    </div>
+                </div>
+            `,
+            options: ["26%", "16%", "10%", "6%"],
+            answer: 1,
+            hint: "Guided Learning: The whole circle represents 100%. Subtract the known sectors."
+        },
+        {
+            q: "Refer to Chart F: Approximately how many 'Wang Noi' plants would it take to equal the capacity of 'Bang Pakong'?",
+            visual: `
+                <div class="viz-title">Chart F: Natural Gas Plant Capacity</div>
+                <div class="bar-chart">
+                    <div class="bar-group"><div class="bar" style="height: 100%; background:#2c3e50;"></div><div class="bar-value">5,700</div><div class="bar-label">Bang Pakong</div></div>
+                    <div class="bar-group"><div class="bar" style="height: 46%; background:#3498db;"></div><div class="bar-value">2,660</div><div class="bar-label">Wang Noi</div></div>
+                    <div class="bar-group"><div class="bar" style="height: 26%; background:#95a5a6;"></div><div class="bar-value">1,498</div><div class="bar-label">N. Bangkok</div></div>
+                </div>
+            `,
+            options: ["Exactly 1", "About 2.1", "About 3.5", "About 1.5"],
+            answer: 1,
+            hint: "Guided Learning: Divide Bang Pakong's value by Wang Noi's value."
+        },
+        {
+            q: "Analyze Table G: Why are BLCP and GHECO-One located in Map Ta Phut rather than near a mine?",
+            visual: `
+                <div class="viz-title">Table G: Coal Plant Location & Fuel</div>
+                <table class="data-table">
+                    <tr><th>Plant</th><th>Location</th><th>Fuel Source</th></tr>
+                    <tr><td>Mae Moh</td><td>Lampang (North)</td><td>Domestic Lignite Mine</td></tr>
+                    <tr><td>BLCP</td><td>Map Ta Phut (Rayong)</td><td>Imported Bituminous</td></tr>
+                    <tr><td>GHECO-One</td><td>Map Ta Phut (Rayong)</td><td>Imported Bituminous</td></tr>
+                </table>
+            `,
+            options: ["It is a tourist destination", "It is an industrial estate with a port for imports", "It has the highest elevation", "It is near a lignite mine"],
+            answer: 1,
+            hint: "Guided Learning: Note the 'Imported' fuel source. Imports usually arrive by sea."
+        },
+        {
+            q: "Using Table H: How many Phrom Thep Wind Turbines (0.19 MW) are needed to match ONE Lamtakong Turbine (2.50 MW)?",
+            visual: `
+                <div class="viz-title">Table H: Wind Turbine Specifications</div>
+                <table class="data-table">
+                    <tr><th>Site</th><th>Turbine Capacity</th><th>Operator</th></tr>
+                    <tr><td>Lamtakong</td><td>2.50 MW</td><td>EGAT</td></tr>
+                    <tr><td>Phrom Thep Cape</td><td>0.19 MW</td><td>EGAT</td></tr>
+                </table>
+            `,
+            options: ["5", "10", "13", "20"],
+            answer: 2,
+            hint: "Guided Learning: Divide 2.50 by 0.19."
+        },
+        {
+            q: "Refer to the Regional Data in Table I: Which region contains all the identified Geothermal sites?",
+            visual: `
+                <div class="viz-title">Table I: Potential Geothermal Areas</div>
+                <table class="data-table">
+                    <tr><th>Site Name</th><th>Province</th><th>Status</th></tr>
+                    <tr><td>Fang</td><td>Chiang Mai</td><td>Operational</td></tr>
+                    <tr><td>San Kamphaeng</td><td>Chiang Mai</td><td>Potential</td></tr>
+                    <tr><td>Mae Chan</td><td>Chiang Rai</td><td>Potential</td></tr>
+                    <tr><td>Wiang Pa Pao</td><td>Chiang Rai</td><td>Potential</td></tr>
+                </table>
+            `,
+            options: ["The South", "The North", "The East", "The Central"],
+            answer: 1,
+            hint: "Guided Learning: Chiang Mai and Chiang Rai are provinces in this region."
+        },
+        {
+            q: "Scenario Analysis (Table J): If a Biomass plant improves efficiency by 10% via co-firing, what is the new output?",
+            visual: `
+                <div class="viz-title">Table J: Biomass Performance Scenario</div>
+                <table class="data-table">
+                    <tr><th>Parameter</th><th>Value</th></tr>
+                    <tr><td>Daily Fuel Consumption</td><td>50 Tons (Husk)</td></tr>
+                    <tr><td>Current Output</td><td>100 MWh</td></tr>
+                    <tr><td>Proposed Tech Upgrade</td><td>Co-firing (+10% Efficiency)</td></tr>
+                </table>
+            `,
+            options: ["90 MWh", "100 MWh", "110 MWh", "150 MWh"],
+            answer: 2,
+            hint: "Guided Learning: Calculate 10% of 100 and add it to the original."
+        },
+        {
+            q: "Using Chart K: What is the maximum Hybrid Output of the Sirindhorn project at peak sunlight?",
+            visual: `
+                <div class="viz-title">Chart K: Sirindhorn Hybrid Capacity</div>
+                <div class="bar-chart">
+                    <div class="bar-group"><div class="bar" style="height: 100%; background:#2980b9;"></div><div class="bar-value">36 MW</div><div class="bar-label">Hydro</div></div>
+                    <div class="bar-group"><div class="bar" style="height: 125%; background:#f1c40f;"></div><div class="bar-value">45 MW</div><div class="bar-label">Solar</div></div>
+                    <div class="bar-group" style="border-left:1px dashed #ccc"><div class="bar" style="height: 225%; background:#27ae60;"></div><div class="bar-value">?</div><div class="bar-label">Hybrid Total</div></div>
+                </div>
+            `,
+            options: ["9 MW", "36 MW", "45 MW", "81 MW"],
+            answer: 3,
+            hint: "Guided Learning: Hybrid Total = Hydro + Solar capacities combined."
+        },
+        {
+            q: "Based on Table L: If Unit 14 operates at 80% Efficiency Factor, what is its actual output?",
+            visual: `
+                <div class="viz-title">Table L: Mae Moh Unit 14 Specs</div>
+                <table class="data-table">
+                    <tr><th>Feature</th><th>Value</th></tr>
+                    <tr><td>Nameplate Capacity</td><td>600 MW</td></tr>
+                    <tr><td>Fuel Type</td><td>Lignite</td></tr>
+                    <tr><td>Operational Efficiency Scenario</td><td>80% (0.80)</td></tr>
+                </table>
+            `,
+            options: ["400 MW", "480 MW", "500 MW", "600 MW"],
+            answer: 1,
+            hint: "Guided Learning: Multiply the Nameplate Capacity (600) by the Efficiency Factor (0.80)."
+        }
+    ];
+
+    // --- DATA: Open Ended ---
+    const openQuestions = [
+        {
+            q: "Based on the capacity data in Section 1, which specific power plant acts as the largest single electricity generator in the North of Thailand?",
+            hint: "Hint: Review the location tables. It uses Lignite.",
+            answer: "Mae Moh Power Plant (2,220 MW)."
+        },
+        {
+            q: "Calculate the total Wind capacity of Nakhon Ratchasima province given: Korat (207), Huay Bong 2&3 (207 total), Lamtakong (2.5).",
+            hint: "Hint: Sum the values provided in Table A and Table H.",
+            answer: "416.5 MW"
+        },
+        {
+            q: "Analyze Table G: Why does BLCP import coal while Mae Moh uses domestic coal?",
+            hint: "Hint: Consider the location of the plants relative to mines vs ports.",
+            answer: "Mae Moh is located next to a Lignite mine; BLCP is at a port (Map Ta Phut) suitable for shipping high-quality coal."
+        },
+        {
+            q: "Synthesize the benefit: Why is the 'Hydro-Floating Solar' system considered more land-efficient than ground-mounted solar?",
+            hint: "Hint: Think about what surface is being used.",
+            answer: "It uses existing water reservoir surfaces, saving agricultural/forest land."
+        },
+        {
+            q: "From the data in Chart F, which Natural Gas plant is strategically located to support the industrial estates in Ayutthaya?",
+            hint: "Hint: Its name matches a district in Ayutthaya.",
+            answer: "Wang Noi Power Plant."
+        },
+        {
+            q: "If the Floating Solar Master Plan targets 2,725 MW across 16 projects (Table C), what is the average MW per project?",
+            hint: "Hint: Division.",
+            answer: "~170.3 MW"
+        },
+        {
+            q: "Identify the pattern: Why are most Biomass plants located in rural provinces like Suphanburi or Khon Kaen rather than Bangkok?",
+            hint: "Hint: Where does the fuel come from?",
+            answer: "Proximity to agricultural waste sources (farms) to reduce transport costs."
+        },
+        {
+            q: "Comparing outputs: Approximately how many 'Fang Geothermal Plants' (0.3 MW) does it take to match one 'Phetchabun Wind Farm' (60 MW)?",
+            hint: "Hint: 60 divided by 0.3.",
+            answer: "200 plants."
+        },
+        {
+            q: "What technical advantage does water provide to the solar panels in a floating system (besides saving land)?",
+            hint: "Hint: Solar panels lose efficiency when they get too hot.",
+            answer: "Cooling effect improves panel efficiency by ~10-15%."
+        },
+        {
+            q: "Predict the impact: If Mae Moh Mine closes in 2051, what must the Mae Moh plant transition to if it wants to keep operating?",
+            hint: "Hint: Mentioned in the 'Future Outlook' or 'Challenge' section.",
+            answer: "Biomass co-firing or imported fuel."
+        }
+    ];
+
+    // --- RENDER FUNCTIONS ---
+    function renderExams() {
+        const mcqContainer = document.getElementById('mcq-container');
+        mcqs.forEach((item, index) => {
+            let optionsHTML = '';
+            item.options.forEach((opt, i) => {
+                optionsHTML += `
+                    <label class="option-label">
+                        <input type="radio" name="q${index}" value="${i}">
+                        ${opt}
+                    </label>
+                `;
+            });
+
+            // Check if visualization exists
+            const vizHTML = item.visual ? `<div class="viz-container">${item.visual}</div>` : '';
+
+            const html = `
+                <div class="question-block">
+                    ${vizHTML}
+                    <div class="question-text"><span class="q-num">${index + 1}.</span> ${item.q}</div>
+                    <div class="options">${optionsHTML}</div>
+                    <button class="hint-toggle" onclick="toggleHint('h${index}')">Show Guided Learning Hint</button>
+                    <div id="h${index}" class="hint-content">${item.hint}</div>
+                </div>
+            `;
+            mcqContainer.innerHTML += html;
+        });
+
+        const openContainer = document.getElementById('open-ended-container');
+        openQuestions.forEach((item, index) => {
+            const html = `
+                <div class="question-block">
+                    <div class="question-text"><span class="q-num">${index + 1}.</span> ${item.q}</div>
+                    <button class="hint-toggle" onclick="toggleHint('ho${index}')">Show Guided Learning Hint</button>
+                    <div id="ho${index}" class="hint-content">${item.hint}</div>
+                    <textarea id="oq${index}" placeholder="Type your answer analysis here..."></textarea>
+                </div>
+            `;
+            openContainer.innerHTML += html;
+        });
+    }
+
+    function toggleHint(id) {
+        const el = document.getElementById(id);
+        el.style.display = (el.style.display === 'block') ? 'none' : 'block';
+    }
+
+    // --- GRADING & REPORT ---
+    let studentScore = 0;
+    let reportData = "";
+
+    function gradeExam() {
+        // Grade MCQs
+        let correctCount = 0;
+        let mcqReview = "";
+
+        mcqs.forEach((item, index) => {
+            const selected = document.querySelector(`input[name="q${index}"]:checked`);
+            let status = "Unanswered";
+            let points = 0;
+            
+            if (selected) {
+                if (parseInt(selected.value) === item.answer) {
+                    correctCount++;
+                    status = "Correct";
+                    points = 2; // 50 points / 25 questions
+                } else {
+                    status = "Incorrect";
+                }
+            }
+            // Add to report
+            mcqReview += `Q${index+1}: ${item.q}\nYour Answer: ${selected ? item.options[selected.value] : "None"}\nCorrect Answer: ${item.options[item.answer]}\nResult: ${status}\n\n`;
+        });
+
+        // Open Ended (Self Check for Report)
+        let openReview = "";
+        openQuestions.forEach((item, index) => {
+            const answer = document.getElementById(`oq${index}`).value;
+            openReview += `Q${index+1}: ${item.q}\nYour Answer: ${answer}\nSuggested Answer: ${item.answer}\n\n`;
+        });
+
+        const mcqScore = correctCount * 2;
+        studentScore = mcqScore; // Only auto-grading MCQs
+        
+        const display = document.getElementById('score-display');
+        display.innerHTML = `MCQ Score: ${mcqScore} / 50<br><span style="font-size:14px; font-weight:normal">Section 2 requires manual review against the model answers in the report.</span>`;
+        display.style.display = 'block';
+
+        document.getElementById('downloadBtn').style.display = 'block';
+
+        // Prepare Report Data
+        const name = document.getElementById('studentName').value || "Unknown Student";
+        const num = document.getElementById('studentNumber').value || "Unknown ID";
+        const date = new Date().toLocaleString();
+
+        reportData = `
+SMBP 3.4 POWER PLANTS EXAM - GRADING REPORT
+===========================================
+Student: ${name} (${num})
+Date: ${date}
+Teacher: MD Showket Hasan
+-------------------------------------------
+
+SECTION 1: MCQ RESULTS (Auto-Graded)
+Score: ${mcqScore} / 50
+-------------------------------------------
+${mcqReview}
+
+SECTION 2: OPEN ENDED ANSWERS
+(Compare your answers below with the Suggested Answers)
+-------------------------------------------
+${openReview}
+        `;
+    }
+
+    function downloadReport() {
+        const blob = new Blob([reportData], { type: 'application/msword' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'Grading_Report_SMBP_Exam.doc';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    }
+
+    // Init
+    renderExams();
+
+</script>
+
+</body>
+</html>
